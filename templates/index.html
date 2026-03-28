@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tin tức</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>📰 News Dashboard</h1>
+</header>
+
+<main>
+    
+    <form method="get" class="search-box">
+        <input type="text" name="q" placeholder="Tìm kiếm tin..." value="{{ keyword or '' }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% for title, link, time in articles %}
+    <div class="card">
+        <a href="{{ link }}" target="_blank" class="title">
+            {{ title }}
+        </a>
+        <p class="time">{{ time }}</p>
+    </div>
+    {% endfor %}
+
+</main>
+
+</body>
+</html>
